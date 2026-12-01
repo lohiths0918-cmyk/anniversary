@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Anniversary Surprise ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#e8a9b8;--deep:#9b6578;--cream:#fffaf6;--ink:#59464d;--rose:#f7e5e8;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+section{min-height:85vh;padding:100px 22px;display:flex;align-items:center;justify-content:center;position:relative}
+.wrap{width:min(850px,100%);margin:auto;text-align:center}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--deep)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(3.2rem,9vw,6.5rem);line-height:1.02;margin:18px 0;color:#9b6578}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 18px;color:#9b6578}
+h3{font-size:1.5rem;color:#9b6578}
+p{line-height:1.9;font-size:1rem}
+.btn{border:1px solid #d7a2b0;background:#fff;color:#89596b;padding:13px 24px;border-radius:999px;margin:12px 6px;box-shadow:0 8px 24px #9b657814;transition:.25s}
+.btn:hover{background:#f4dce3;transform:translateY(-3px);box-shadow:0 12px 28px #9b657826}
+.hero{min-height:100vh;background:radial-gradient(circle at 20% 20%,#fff 0,transparent 35%),linear-gradient(135deg,#fff8f3,#f8e6ea 55%,#f4e8f4)}
+.hero .sub{font-family:'Playfair Display',serif;font-size:1.5rem;color:#9b6578}
+.ornament{font-size:1.5rem;letter-spacing:.5em;color:#c58b9c}
+.panel{background:#fffdfb;border:1px solid #f0dce1;border-radius:28px;padding:clamp(28px,6vw,58px);box-shadow:0 20px 60px #9b657812}
+.letter{text-align:left;max-width:720px}
+.letter p{margin:15px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:35px 0}
+.wish-card{border:1px solid #f0d6dd;border-radius:20px;padding:25px 12px;background:#fff;min-height:135px;color:#9b6578;transition:.25s}
+.wish-card:hover,.wish-card.active{transform:translateY(-5px);background:#fff0f3}
+.card-message{display:none;font-size:.9rem;line-height:1.6;margin-top:12px;color:#765d65}
+.wish-card.active .card-message{display:block}
+.wish-card strong{font-family:'Playfair Display',serif;font-size:1.1rem}
+.wish-card .symbol{display:block;font-size:1.5rem;margin-bottom:10px}
+.wish-result{min-height:36px;color:#9b6578;font-family:'Playfair Display',serif}
+.cake{font-size:5rem;filter:drop-shadow(0 8px 8px #d9a8b355);margin:18px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:30px auto;max-width:650px}
+.photo{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#f8e3e8,#fff7ef);border:1px solid #efd5dc;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo input{position:absolute;inset:auto 8px 8px;width:calc(100% - 16px);font-size:.75rem;background:#ffffffdf;border-radius:8px;padding:6px}
+.wish-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:620px;margin:30px auto}
+.wish-list div{padding:16px;background:#fff;border:1px solid #f0dce1;border-radius:16px}
+.final{background:linear-gradient(140deg,#fff7f2,#f8e4eb)}
+.secret-box input{padding:14px 18px;border:1px solid #e5c4cd;border-radius:999px;outline:none;width:min(280px,100%);background:white;color:var(--ink)}
+#secretContent{display:none;margin-top:30px;animation:fadeUp .8s ease}
+footer{text-align:center;padding:30px;color:#a77b89;font-size:.85rem}
+.float{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:floatUp 8s linear forwards;color:#d99cac;opacity:.65}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){section{padding:75px 18px}.cards{grid-template-columns:repeat(2,1fr)}.wish-list{grid-template-columns:1fr}.gallery{gap:10px}.panel{border-radius:22px}}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="ornament">♡ ✦ ♡</div>
+  <p class="eyebrow">A little celebration of us</p>
+  <h1>Happy<br>Anniversary</h1>
+  <div class="sub">A Beautiful Journey Together ♡</div>
+  <p>Every moment with you is a memory worth keeping.</p>
+  <button class="btn" onclick="goTo('letter')">Open Your Surprise ✦</button>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="wrap panel letter">
+  <p class="eyebrow">A note from my heart</p>
+  <h2>Dear My Favourite Person,</h2>
+  <p>Today is a little celebration of the beautiful journey we share. Somehow, the ordinary moments become special when they are filled with laughter, kindness, and memories together.</p>
+  <p>I am grateful for every smile, every conversation, every bit of care, and all the little things that make this journey meaningful. I hope we always make space for happiness, trust, patience, and understanding.</p>
+  <p>May the days ahead bring us new stories to tell, places to discover, and countless reasons to smile. Here's to appreciating the moments we have shared and looking forward to the memories still waiting for us.</p>
+  <p>With love, ♡</p>
+  <div style="text-align:center"><button class="btn" onclick="goTo('cards')">There is more...</button></div>
+ </div>
+</section>
+
+<section id="cards">
+ <div class="wrap">
+  <p class="eyebrow">Little things that matter</p>
+  <h2>Little Wishes For Us</h2>
+  <p>Touch each card to open it ♡</p>
+  <div class="cards">
+   <button class="wish-card" onclick="toggleCard(this)"><span class="symbol">♡</span><strong>Togetherness</strong><span class="card-message">May we keep choosing kindness and making time for the moments we share.</span></button>
+   <button class="wish-card" onclick="toggleCard(this)"><span class="symbol">☀️</span><strong>Happiness</strong><span class="card-message">May we always find little reasons to smile, even on ordinary days.</span></button>
+   <button class="wish-card" onclick="toggleCard(this)"><span class="symbol">🌷</span><strong>Trust</strong><span class="card-message">May patience, honesty, and understanding keep guiding our journey.</span></button>
+   <button class="wish-card" onclick="toggleCard(this)"><span class="symbol">🌙</span><strong>Memories</strong><span class="card-message">May every new chapter bring moments we will always remember.</span></button>
+  </div>
+  <button class="btn" onclick="goTo('wish')">Make a wish ♡</button>
+ </div>
+</section>
+
+<section id="wish">
+ <div class="wrap panel">
+  <p class="eyebrow">A little moment of magic</p>
+  <h2>A Wish For Us...</h2>
+  <div class="cake">💗</div>
+  <p>Close your eyes for a moment. Think of a beautiful wish for the journey ahead.</p>
+  <button class="btn" onclick="makeWish()">Make a Wish ✨</button>
+  <p class="wish-result" id="wishResult"></p>
+  <button class="btn" onclick="goTo('memories')">Keep going ♡</button>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="wrap">
+  <p class="eyebrow">The moments we keep</p>
+  <h2>Our Beautiful Memories</h2>
+  <p>Every picture tells a story, and every moment is worth remembering.</p>
+  <div class="gallery">
+   <div class="photo"><img alt="Memory 1" src="https://placehold.co/600x450/f4dfe5/986879?text=Our+Memory+1"><input aria-label="Choose memory photo one" type="file" accept="image/*" onchange="previewPhoto(event,0)"></div>
+   <div class="photo"><img alt="Memory 2" src="https://placehold.co/600x450/f8e9df/986879?text=Our+Memory+2"><input aria-label="Choose memory photo two" type="file" accept="image/*" onchange="previewPhoto(event,1)"></div>
+   <div class="photo"><img alt="Memory 3" src="https://placehold.co/600x450/efe2f0/986879?text=Our+Memory+3"><input aria-label="Choose memory photo three" type="file" accept="image/*" onchange="previewPhoto(event,2)"></div>
+   <div class="photo"><img alt="Memory 4" src="https://placehold.co/600x450/f6e5e8/986879?text=Our+Memory+4"><input aria-label="Choose memory photo four" type="file" accept="image/*" onchange="previewPhoto(event,3)"></div>
+  </div>
+  <button class="btn" onclick="goTo('wishes')">Anniversary wishes ♡</button>
+ </div>
+</section>
+
+<section id="wishes">
+ <div class="wrap">
+  <p class="eyebrow">For every tomorrow</p>
+  <h2>For All Our Tomorrows</h2>
+  <p>May our journey always hold...</p>
+  <div class="wish-list">
+   <div>♡ Endless Happiness</div><div>✦ Beautiful Memories</div>
+   <div>☀ Growing Together</div><div>🌷 Trust and Understanding</div>
+   <div>✨ Unforgettable Moments</div><div>♡ Love and Appreciation</div>
+   <div>🌙 A Beautiful Journey Ahead</div>
+  </div>
+  <button class="btn" onclick="goTo('final')">One last thing...</button>
+ </div>
+</section>
+
+<section class="final" id="final">
+ <div class="wrap">
+  <div class="ornament">♡ ✦ ♡</div>
+  <h1 style="font-size:clamp(2.8rem,8vw,5.5rem)">Happy Anniversary ♡</h1>
+  <p>Thank you for being a beautiful part of my journey. Every little moment, every smile, and every memory means so much. Here's to all the beautiful moments we have shared and all the wonderful memories waiting for us.</p>
+  <button class="btn" onclick="goTo('home')">Relive Our Memories ↺</button>
+  <button class="btn" onclick="goTo('secret')">✦</button>
+ </div>
+</section>
+
+<section id="secret">
+ <div class="wrap panel secret-box">
+  <p class="eyebrow">Just for you</p>
+  <h2>A Little Secret...</h2>
+  <p>There is something else I made for you. But this one is just between us.</p>
+  <input id="secretPassword" type="password" placeholder="Enter our secret" aria-label="Enter secret password">
+  <button class="btn" onclick="unlockSecret()">Unlock ♡</button>
+  <p id="passwordHint" style="font-size:.85rem;color:#a47786">Set your own password in the JavaScript code.</p>
+  <div id="secretContent">
+   <div class="ornament">♡ ✦ ♡ ✦</div>
+   <h2>One More Thing...</h2>
+   <div class="photo" style="max-width:420px;margin:20px auto"><img id="specialPhoto" alt="Our special photo" src="https://placehold.co/600x450/f4dfe5/986879?text=Our+Special+Photo"><input type="file" accept="image/*" aria-label="Choose special photo" onchange="previewSpecial(event)"></div>
+   <p>Somehow, ordinary moments become extra special when they are filled with kindness, laughter, and care. Thank you for every beautiful memory. This journey means so much, and I hope there are many more happy moments ahead. ♡</p>
+   <button class="btn" onclick="goTo('home')">Read it again ↺</button>
+  </div>
+ </div>
+</section>
+<footer>Made with ♡ for a beautiful anniversary</footer>
+
+<script>
+// Change this to the password you want to use.
+const SECRET_PASSWORD = "ourmemories";
+
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+function toggleCard(card){card.classList.toggle("active");}
+function makeWish(){
+ const messages=["May our days be filled with kindness and laughter. ♡","Here's to more little moments worth remembering. ✨","May the journey ahead bring happiness and beautiful surprises. 🌷"];
+ document.getElementById("wishResult").textContent=messages[Math.floor(Math.random()*messages.length)];
+ for(let i=0;i<18;i++)createFloat();
+}
+function createFloat(){
+ const el=document.createElement("span");el.className="float";el.textContent=["♡","✦","♥","✨"][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+"vw";el.style.fontSize=(14+Math.random()*18)+"px";el.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(el);setTimeout(()=>el.remove(),10000);
+}
+// Save selected photos in this browser using IndexedDB.
+// Photos remain after refreshing or reopening this page in the same browser.
+const PHOTO_DB = "anniversarySurprisePhotos";
+function openPhotoDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(PHOTO_DB,1);
+  request.onupgradeneeded=()=>request.result.createObjectStore("photos");
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+async function savePhoto(key,file){
+ const db=await openPhotoDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("photos","readwrite");
+  tx.objectStore("photos").put(file,key);
+  tx.oncomplete=()=>{db.close();resolve();};
+  tx.onerror=()=>{db.close();reject(tx.error);};
+ });
+}
+async function loadSavedPhoto(key,img){
+ try{
+  const db=await openPhotoDB();
+  const tx=db.transaction("photos","readonly");
+  const req=tx.objectStore("photos").get(key);
+  req.onsuccess=()=>{
+   if(req.result) img.src=URL.createObjectURL(req.result);
+   db.close();
+  };
+  req.onerror=()=>db.close();
+ }catch(error){console.warn("Could not load saved photo:",error);}
+}
+async function previewPhoto(event,index){
+ const file=event.target.files[0];if(!file)return;
+ const img=document.querySelectorAll(".gallery img")[index];
+ img.src=URL.createObjectURL(file);
+ try{await savePhoto("memory"+index,file);}
+ catch(error){alert("The photo preview works, but this browser could not save it. Try a smaller image.");}
+}
+async function previewSpecial(event){
+ const file=event.target.files[0];if(!file)return;
+ document.getElementById("specialPhoto").src=URL.createObjectURL(file);
+ try{await savePhoto("special",file);}
+ catch(error){alert("The photo preview works, but this browser could not save it. Try a smaller image.");}
+}
+window.addEventListener("DOMContentLoaded",()=>{
+ document.querySelectorAll(".gallery img").forEach((img,index)=>loadSavedPhoto("memory"+index,img));
+ loadSavedPhoto("special",document.getElementById("specialPhoto"));
+});
+function unlockSecret(){
+ const entered=document.getElementById("secretPassword").value;
+ if(entered===SECRET_PASSWORD){
+  document.getElementById("secretContent").style.display="block";
+  document.getElementById("passwordHint").textContent="A little surprise, just for you. ♡";
+  document.getElementById("secretContent").scrollIntoView({behavior:"smooth",block:"nearest"});
+ }else{
+  document.getElementById("passwordHint").textContent="That password doesn't match. Try again ♡";
+ }
+}
+</script>
+</body>
+</html>
